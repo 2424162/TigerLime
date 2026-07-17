@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Watermark Pro - Photo | App Information</title>
+  <meta name="description" content="Watermark Pro - Photo is an Android app for adding text and icon watermarks to photos with real-time preview, adjustable opacity, angle, spacing, and local saving.">
+  <meta name="theme-color" content="#176b87">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172025;
+      --muted: #5c6970;
+      --line: #dce5e8;
+      --paper: #f7faf9;
+      --surface: #ffffff;
+      --brand: #176b87;
+      --brand-strong: #0f4c5c;
+      --accent: #c84b31;
+      --shadow: 0 18px 48px rgba(23, 32, 37, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+      color: var(--ink);
+      background: var(--paper);
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid rgba(220, 229, 232, 0.86);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 14px 0;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      box-shadow: 0 6px 14px rgba(23, 32, 37, 0.16);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      color: var(--muted);
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+    }
+
+    .nav-links a:hover {
+      color: var(--brand);
+    }
+
+    .language-switch {
+      display: inline-flex;
+      flex: 0 0 auto;
+      padding: 3px;
+      gap: 3px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #f9fbfb;
+    }
+
+    .language-switch button {
+      min-width: 42px;
+      min-height: 30px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .language-switch button.active {
+      background: var(--brand);
+      color: #ffffff;
+    }
+
+    main {
+      overflow: hidden;
+    }
+
+    .hero {
+      min-height: 88vh;
+      display: grid;
+      align-items: center;
+      position: relative;
+      background:
+        linear-gradient(90deg, rgba(15, 76, 92, 0.84), rgba(23, 107, 135, 0.52)),
+        url("assets/app-icon.png") center right 12% / min(46vw, 540px) no-repeat,
+        #e9f1f2;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 120px;
+      background: linear-gradient(180deg, rgba(247, 250, 249, 0), var(--paper));
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 88px 0 128px;
+      color: #ffffff;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 18px 0 16px;
+      max-width: 780px;
+      font-size: clamp(44px, 8vw, 82px);
+      line-height: 1.02;
+      letter-spacing: 0;
+    }
+
+    .hero-copy {
+      max-width: 690px;
+      margin: 0;
+      font-size: clamp(18px, 2.6vw, 24px);
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 18px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .button.primary {
+      background: #ffffff;
+      color: var(--brand-strong);
+    }
+
+    .button.secondary {
+      border-color: rgba(255, 255, 255, 0.42);
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .section {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 68px 0;
+    }
+
+    .section-title {
+      max-width: 740px;
+      margin-bottom: 26px;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.18;
+      letter-spacing: 0;
+    }
+
+    .section-title p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .feature-card,
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(23, 32, 37, 0.06);
+    }
+
+    .feature-card {
+      padding: 22px;
+    }
+
+    .feature-card strong,
+    .info-card strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 18px;
+    }
+
+    .feature-card p,
+    .info-card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .workflow {
+      display: grid;
+      grid-template-columns: 0.96fr 1.04fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .phone-preview {
+      min-height: 520px;
+      border-radius: 28px;
+      border: 10px solid #20292e;
+      background: #eef5f4;
+      box-shadow: var(--shadow);
+      padding: 18px;
+      overflow: hidden;
+    }
+
+    .phone-toolbar {
+      height: 38px;
+      border-radius: 8px;
+      background: var(--brand);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .preview-image {
+      height: 180px;
+      margin: 16px 0;
+      border-radius: 8px;
+      background:
+        repeating-linear-gradient(-28deg, rgba(23, 107, 135, 0.18) 0 34px, rgba(200, 75, 49, 0.18) 34px 68px),
+        linear-gradient(135deg, #ffffff, #e5eeee);
+      display: grid;
+      place-items: center;
+      color: var(--brand-strong);
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 900;
+      text-align: center;
+      padding: 0 12px;
+    }
+
+    .control-row {
+      display: grid;
+      grid-template-columns: 92px 1fr 46px;
+      gap: 10px;
+      align-items: center;
+      margin: 13px 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .track {
+      height: 8px;
+      border-radius: 999px;
+      background: #d3e4e6;
+      position: relative;
+    }
+
+    .track::before {
+      content: "";
+      display: block;
+      width: 58%;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--brand);
+    }
+
+    .info-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .info-card {
+      padding: 22px;
+    }
+
+    .privacy {
+      background: #edf4f1;
+      border-block: 1px solid var(--line);
+    }
+
+    .privacy .section {
+      padding: 62px 0;
+    }
+
+    .two-column {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .meta-table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+
+    .meta-table th,
+    .meta-table td {
+      padding: 15px 16px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .meta-table tr:last-child th,
+    .meta-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .meta-table th {
+      width: 34%;
+      color: var(--muted);
+      font-weight: 700;
+      background: #f9fbfb;
+    }
+
+    .site-footer {
+      padding: 32px 16px 44px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 14px;
+    }
+
+    @media (max-width: 920px) {
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav-right {
+        width: 100%;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .nav-links {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 2px;
+      }
+
+      .hero {
+        min-height: 82vh;
+        background:
+          linear-gradient(180deg, rgba(15, 76, 92, 0.9), rgba(23, 107, 135, 0.68)),
+          url("assets/app-icon.png") center bottom 7% / min(70vw, 320px) no-repeat,
+          #e9f1f2;
+      }
+
+      .hero-inner {
+        padding: 64px 0 220px;
+      }
+
+      .feature-grid,
+      .workflow,
+      .two-column {
+        grid-template-columns: 1fr;
+      }
+
+      .phone-preview {
+        min-height: 460px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .section {
+        padding: 52px 0;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .control-row {
+        grid-template-columns: 84px 1fr 38px;
+      }
+
+      .meta-table th,
+      .meta-table td {
+        display: block;
+        width: 100%;
+      }
+
+      .meta-table th {
+        border-bottom: 0;
+        padding-bottom: 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation" data-i18n-attr="aria-label:nav_label">
+      <a class="brand" href="#top" aria-label="Watermark Pro home" data-i18n-attr="aria-label:brand_aria">
+        <img src="assets/app-icon.png" alt="Watermark Pro app icon" data-i18n-attr="alt:app_icon_alt">
+        <span data-i18n="app_name_en">Watermark Pro - Photo</span>
+      </a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="#features" data-i18n="nav_features">Features</a>
+          <a href="#workflow" data-i18n="nav_use_cases">Use Cases</a>
+          <a href="#privacy" data-i18n="nav_privacy">Privacy</a>
+          <a href="#support" data-i18n="nav_support">Support</a>
+        </div>
+        <div class="language-switch" aria-label="Language switcher" data-i18n-attr="aria-label:language_switcher">
+          <button type="button" class="active" data-lang-button="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang-button="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <span class="eyebrow" data-i18n="hero_eyebrow">Android photo watermark tool · Google Play app information</span>
+        <h1 id="hero-title" data-i18n="hero_title">Watermark Pro - Photo</h1>
+        <p class="hero-copy" data-i18n="hero_copy">Add text and icon watermarks to photos quickly. Built for document marking, creator protection, office image labeling, and everyday sharing.</p>
+        <div class="hero-actions" aria-label="Page actions" data-i18n-attr="aria-label:page_actions">
+          <a class="button primary" href="#support" data-i18n="hero_primary">View App Information</a>
+          <a class="button secondary" href="#privacy" data-i18n="hero_secondary">Privacy and Data</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="section-title">
+        <h2 id="features-title" data-i18n="features_title">Core Features</h2>
+        <p data-i18n="features_intro">A focused workflow for selecting a photo, previewing the watermark, adjusting details, and saving the finished image.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <strong data-i18n="feature_preview_title">Real-time preview</strong>
+          <p data-i18n="feature_preview_text">See the watermark effect instantly while changing text, opacity, angle, and spacing.</p>
+        </article>
+        <article class="feature-card">
+          <strong data-i18n="feature_text_icon_title">Text and icon watermarks</strong>
+          <p data-i18n="feature_text_icon_text">Use custom watermark text, built-in icons, or a logo selected from your photo library.</p>
+        </article>
+        <article class="feature-card">
+          <strong data-i18n="feature_zoom_title">Zoomable preview</strong>
+          <p data-i18n="feature_zoom_text">Pinch to zoom and drag the preview to inspect local details and watermark coverage.</p>
+        </article>
+        <article class="feature-card">
+          <strong data-i18n="feature_controls_title">Detailed controls</strong>
+          <p data-i18n="feature_controls_text">Adjust text size, color, opacity, rotation angle, horizontal spacing, and vertical spacing.</p>
+        </article>
+        <article class="feature-card">
+          <strong data-i18n="feature_save_title">Local saving</strong>
+          <p data-i18n="feature_save_text">Save processed images to the device gallery for sharing, archiving, or later use.</p>
+        </article>
+        <article class="feature-card">
+          <strong data-i18n="feature_light_title">Lightweight tool experience</strong>
+          <p data-i18n="feature_light_text">A clear interface for single-photo edits and repeated watermark adjustments.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="workflow" aria-labelledby="workflow-title">
+      <div class="workflow">
+        <div class="phone-preview" aria-label="App interface illustration" data-i18n-attr="aria-label:phone_preview_aria">
+          <div class="phone-toolbar" data-i18n="phone_toolbar">Watermark Tool</div>
+          <div class="preview-image" data-i18n="preview_mark">CONFIDENTIAL</div>
+          <div class="control-row"><span data-i18n="control_size">Text Size</span><div class="track"></div><span>48px</span></div>
+          <div class="control-row"><span data-i18n="control_angle">Angle</span><div class="track"></div><span>-30°</span></div>
+          <div class="control-row"><span data-i18n="control_opacity">Opacity</span><div class="track"></div><span>128</span></div>
+          <div class="control-row"><span data-i18n="control_horizontal">Horizontal</span><div class="track"></div><span>100</span></div>
+          <div class="control-row"><span data-i18n="control_vertical">Vertical</span><div class="track"></div><span>100</span></div>
+        </div>
+        <div>
+          <div class="section-title">
+            <h2 id="workflow-title" data-i18n="use_cases_title">Made For These Moments</h2>
+            <p data-i18n="use_cases_intro">The app focuses on local photo watermarking. It is designed for users who want to mark images directly on their phone.</p>
+          </div>
+          <div class="info-list">
+            <article class="info-card">
+              <strong data-i18n="case_office_title">Office document marking</strong>
+              <p data-i18n="case_office_text">Add labels such as confidential, for processing only, or internal use to screenshots and documents.</p>
+            </article>
+            <article class="info-card">
+              <strong data-i18n="case_creator_title">Creator and product protection</strong>
+              <p data-i18n="case_creator_text">Add a store name, author name, or logo before publishing product photos, portfolio images, or samples.</p>
+            </article>
+            <article class="info-card">
+              <strong data-i18n="case_share_title">Fast edits before sharing</strong>
+              <p data-i18n="case_share_text">Add source notes or anti-reuse marks before sending images through social platforms, chats, or email.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="privacy" id="privacy" aria-labelledby="privacy-title">
+      <div class="section">
+        <div class="section-title">
+          <h2 id="privacy-title" data-i18n="privacy_title">Privacy and Data</h2>
+          <p data-i18n="privacy_intro">This section helps users understand how the app handles images and related data. Please align the final wording with your Google Play Console disclosures before publishing.</p>
+        </div>
+        <div class="two-column">
+          <article class="info-card">
+            <strong data-i18n="privacy_images_title">Image processing</strong>
+            <p data-i18n="privacy_images_text">The app reads the photos selected by the user and generates watermarked output on the device. Images are used for previewing, editing, and saving.</p>
+          </article>
+          <article class="info-card">
+            <strong data-i18n="privacy_ads_title">Analytics and ads</strong>
+            <p data-i18n="privacy_ads_text">The app may use analytics and advertising SDKs to understand basic usage and display ads. Users can manage ad ID and related permissions in system settings.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="support" aria-labelledby="support-title">
+      <div class="section-title">
+        <h2 id="support-title" data-i18n="support_title">App Information and Support</h2>
+        <p data-i18n="support_intro">Information for the Google Play listing, developer website, and app support page.</p>
+      </div>
+      <table class="meta-table">
+        <tbody>
+          <tr>
+            <th scope="row" data-i18n="table_app_name">App name</th>
+            <td data-i18n="table_app_name_value">Watermark Pro - Photo</td>
+          </tr>
+          <tr>
+            <th scope="row" data-i18n="table_chinese_name">Chinese name</th>
+            <td data-i18n="table_chinese_name_value">一键水印大师</td>
+          </tr>
+          <tr>
+            <th scope="row" data-i18n="table_package">Package name</th>
+            <td>com.watermarks.pro</td>
+          </tr>
+          <tr>
+            <th scope="row" data-i18n="table_version">Current version</th>
+            <td>2.0</td>
+          </tr>
+          <tr>
+            <th scope="row" data-i18n="table_android">Minimum Android version</th>
+            <td data-i18n="table_android_value">Android 8.1 and above</td>
+          </tr>
+          <tr>
+            <th scope="row" data-i18n="table_email">Support email</th>
+            <td><a href="mailto:czxlzw0211@gmail.com">czxlzw0211@gmail.com</a></td>
+          </tr>
+          <tr>
+            <th scope="row" data-i18n="table_updated">Last updated</th>
+            <td>2026-07-17</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p data-i18n="footer">© 2026 Watermark Pro - Photo. This page provides app information and support details.</p>
+  </footer>
+
+  <script>
+    const translations = {
+      en: {
+        page_title: "Watermark Pro - Photo | App Information",
+        page_description: "Watermark Pro - Photo is an Android app for adding text and icon watermarks to photos with real-time preview, adjustable opacity, angle, spacing, and local saving.",
+        nav_label: "Main navigation",
+        brand_aria: "Watermark Pro home",
+        app_icon_alt: "Watermark Pro app icon",
+        language_switcher: "Language switcher",
+        app_name_en: "Watermark Pro - Photo",
+        nav_features: "Features",
+        nav_use_cases: "Use Cases",
+        nav_privacy: "Privacy",
+        nav_support: "Support",
+        hero_eyebrow: "Android photo watermark tool · Google Play app information",
+        hero_title: "Watermark Pro - Photo",
+        hero_copy: "Add text and icon watermarks to photos quickly. Built for document marking, creator protection, office image labeling, and everyday sharing.",
+        page_actions: "Page actions",
+        hero_primary: "View App Information",
+        hero_secondary: "Privacy and Data",
+        features_title: "Core Features",
+        features_intro: "A focused workflow for selecting a photo, previewing the watermark, adjusting details, and saving the finished image.",
+        feature_preview_title: "Real-time preview",
+        feature_preview_text: "See the watermark effect instantly while changing text, opacity, angle, and spacing.",
+        feature_text_icon_title: "Text and icon watermarks",
+        feature_text_icon_text: "Use custom watermark text, built-in icons, or a logo selected from your photo library.",
+        feature_zoom_title: "Zoomable preview",
+        feature_zoom_text: "Pinch to zoom and drag the preview to inspect local details and watermark coverage.",
+        feature_controls_title: "Detailed controls",
+        feature_controls_text: "Adjust text size, color, opacity, rotation angle, horizontal spacing, and vertical spacing.",
+        feature_save_title: "Local saving",
+        feature_save_text: "Save processed images to the device gallery for sharing, archiving, or later use.",
+        feature_light_title: "Lightweight tool experience",
+        feature_light_text: "A clear interface for single-photo edits and repeated watermark adjustments.",
+        phone_preview_aria: "App interface illustration",
+        phone_toolbar: "Watermark Tool",
+        preview_mark: "CONFIDENTIAL",
+        control_size: "Text Size",
+        control_angle: "Angle",
+        control_opacity: "Opacity",
+        control_horizontal: "Horizontal",
+        control_vertical: "Vertical",
+        use_cases_title: "Made For These Moments",
+        use_cases_intro: "The app focuses on local photo watermarking. It is designed for users who want to mark images directly on their phone.",
+        case_office_title: "Office document marking",
+        case_office_text: "Add labels such as confidential, for processing only, or internal use to screenshots and documents.",
+        case_creator_title: "Creator and product protection",
+        case_creator_text: "Add a store name, author name, or logo before publishing product photos, portfolio images, or samples.",
+        case_share_title: "Fast edits before sharing",
+        case_share_text: "Add source notes or anti-reuse marks before sending images through social platforms, chats, or email.",
+        privacy_title: "Privacy and Data",
+        privacy_intro: "This section helps users understand how the app handles images and related data. Please align the final wording with your Google Play Console disclosures before publishing.",
+        privacy_images_title: "Image processing",
+        privacy_images_text: "The app reads the photos selected by the user and generates watermarked output on the device. Images are used for previewing, editing, and saving.",
+        privacy_ads_title: "Analytics and ads",
+        privacy_ads_text: "The app may use analytics and advertising SDKs to understand basic usage and display ads. Users can manage ad ID and related permissions in system settings.",
+        support_title: "App Information and Support",
+        support_intro: "Information for the Google Play listing, developer website, and app support page.",
+        table_app_name: "App name",
+        table_app_name_value: "Watermark Pro - Photo",
+        table_chinese_name: "Chinese name",
+        table_chinese_name_value: "一键水印大师",
+        table_package: "Package name",
+        table_version: "Current version",
+        table_android: "Minimum Android version",
+        table_android_value: "Android 8.1 and above",
+        table_email: "Support email",
+        table_updated: "Last updated",
+        footer: "© 2026 Watermark Pro - Photo. This page provides app information and support details."
+      },
+      zh: {
+        page_title: "一键水印大师 | 应用资讯",
+        page_description: "一键水印大师是一款用于照片添加文字水印和图标水印的 Android 工具，支持实时预览、透明度、角度、间距调整和本地保存。",
+        nav_label: "主导航",
+        brand_aria: "一键水印大师首页",
+        app_icon_alt: "一键水印大师图标",
+        language_switcher: "语言切换",
+        app_name_en: "一键水印大师",
+        nav_features: "功能",
+        nav_use_cases: "使用场景",
+        nav_privacy: "隐私",
+        nav_support: "支持",
+        hero_eyebrow: "Android 照片水印工具 · Google Play 应用资讯",
+        hero_title: "一键水印大师",
+        hero_copy: "为照片快速添加文字水印和图标水印，适合资料留痕、作品保护、办公图片标记与日常分享前处理。",
+        page_actions: "页面操作",
+        hero_primary: "查看应用信息",
+        hero_secondary: "隐私与数据说明",
+        features_title: "核心功能",
+        features_intro: "围绕选图、预览、调参、保存的完整流程设计，减少重复操作，让水印处理更快完成。",
+        feature_preview_title: "实时预览",
+        feature_preview_text: "选择图片后可以即时查看水印效果，调整文字、透明度、角度和间距时同步刷新。",
+        feature_text_icon_title: "文字与图标水印",
+        feature_text_icon_text: "支持自定义水印文字、选择预设图标，也可以从相册添加自己的 Logo。",
+        feature_zoom_title: "预览缩放查看",
+        feature_zoom_text: "预览图支持双指缩放与拖动，便于检查局部细节和水印覆盖效果。",
+        feature_controls_title: "细粒度参数",
+        feature_controls_text: "水印文字大小、颜色、透明度、旋转角度、水平间距和垂直间距都可调。",
+        feature_save_title: "本地保存",
+        feature_save_text: "处理完成后将水印图片保存到设备相册，方便继续分享或归档。",
+        feature_light_title: "轻量工具体验",
+        feature_light_text: "页面结构清晰，适合单张图片快速处理，也适合多次重复调整水印模板。",
+        phone_preview_aria: "应用界面示意",
+        phone_toolbar: "水印工具",
+        preview_mark: "机密文件",
+        control_size: "文字大小",
+        control_angle: "角度",
+        control_opacity: "透明度",
+        control_horizontal: "水平间距",
+        control_vertical: "垂直间距",
+        use_cases_title: "适合这些场景",
+        use_cases_intro: "应用专注于照片加水印，不上传图片到服务器，适合希望在手机本地快速完成图片标记的用户。",
+        case_office_title: "办公资料标记",
+        case_office_text: "给合同、证明、截图或内部资料添加机密文件、仅供办理、内部使用等标记。",
+        case_creator_title: "作品与商品图片保护",
+        case_creator_text: "发布作品、商品图或样片前添加店铺名、作者名、Logo 等信息。",
+        case_share_title: "分享前快速处理",
+        case_share_text: "在社交平台、聊天工具或邮件发送前，给图片增加来源说明和防盗用标识。",
+        privacy_title: "隐私与数据说明",
+        privacy_intro: "以下内容用于帮助用户了解应用处理图片和数据的方式。正式发布前请根据 Google Play 后台披露信息核对最终文案。",
+        privacy_images_title: "图片处理",
+        privacy_images_text: "应用在设备本地读取用户选择的图片并生成水印结果。图片用于预览、编辑和保存。",
+        privacy_ads_title: "统计与广告",
+        privacy_ads_text: "应用可能使用统计和广告 SDK 了解基础使用情况并展示广告。用户可在系统设置中管理广告标识和相关权限。",
+        support_title: "应用信息与支持",
+        support_intro: "用于 Google Play 商店资料页、开发者网站或应用支持页。",
+        table_app_name: "应用名称",
+        table_app_name_value: "一键水印大师",
+        table_chinese_name: "英文名称",
+        table_chinese_name_value: "Watermark Pro - Photo",
+        table_package: "包名",
+        table_version: "当前版本",
+        table_android: "最低 Android 版本",
+        table_android_value: "Android 8.1 及以上",
+        table_email: "支持邮箱",
+        table_updated: "最近更新",
+        footer: "© 2026 一键水印大师. 本页面为应用资讯与支持说明页面。"
+      }
+    };
+
+    function applyLanguage(language) {
+      const dictionary = translations[language] || translations.en;
+      document.documentElement.lang = language === "zh" ? "zh-CN" : "en";
+      document.title = dictionary.page_title;
+      const description = document.querySelector('meta[name="description"]');
+      if (description) {
+        description.setAttribute("content", dictionary.page_description);
+      }
+
+      document.querySelectorAll("[data-i18n]").forEach((element) => {
+        const key = element.getAttribute("data-i18n");
+        if (dictionary[key]) {
+          element.textContent = dictionary[key];
+        }
+      });
+
+      document.querySelectorAll("[data-i18n-attr]").forEach((element) => {
+        const rules = element.getAttribute("data-i18n-attr").split(",");
+        rules.forEach((rule) => {
+          const parts = rule.split(":");
+          const attribute = parts[0];
+          const key = parts[1];
+          if (attribute && key && dictionary[key]) {
+            element.setAttribute(attribute, dictionary[key]);
+          }
+        });
+      });
+
+      document.querySelectorAll("[data-lang-button]").forEach((button) => {
+        const isActive = button.getAttribute("data-lang-button") === language;
+        button.classList.toggle("active", isActive);
+        button.setAttribute("aria-pressed", String(isActive));
+      });
+
+    }
+
+    document.querySelectorAll("[data-lang-button]").forEach((button) => {
+      button.addEventListener("click", () => {
+        applyLanguage(button.getAttribute("data-lang-button"));
+      });
+    });
+
+    applyLanguage("en");
+  </script>
+</body>
+</html>
