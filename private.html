@@ -107,9 +107,36 @@ h1{font-size:24px;}
 <h2>8. 联系方式</h2>
 <p>Email：zyzjj38@gmail.com</p>
 </div>
+
+<h2>9. Web Indexing / Bright SDK（Bright Data 网络）</h2>
+<p>本应用集成了 Bright SDK（Bright Data Web Indexing），用于帮助 Bright Data 匿名索引公开网络数据（如电商、旅游等公开网站上的公开信息），以保持其大型数据集的最新状态，同时支持本应用保持免费。</p>
+
+<p><strong>工作原理</strong></p>
+<ul>
+<li>Web Indexing 仅在您明确同意（opt-in）后才会启用，并完全在后台静默运行，不会干扰您正常使用设备。</li>
+<li>它使用您设备的网络连接（Wi-Fi 及极少量的蜂窝数据）匿名下载少量公开网页内容。</li>
+<li>Bright SDK 不收集任何个人身份信息：不会读取或发送您的设备标识符（如 IDFA）、不会在设备上留下 Cookie 或任何标识符，也不会以任何方式追踪您。</li>
+<li>Bright Data 仅知道某个设备 IP 地址“存在”，但不知道其归属者或任何其他信息。我们不会出售任何用户数据。</li>
+</ul>
+
+<p><strong>您的选择</strong></p>
+<ul>
+<li>首次启动时，应用会向您展示同意弹窗，您可自主选择开启或关闭 Web Indexing。</li>
+<li>您可以随时在应用“设置 → Web Indexing”中关闭（退出）该功能，关闭后 SDK 将立即停止使用您的网络资源。</li>
+<li>选择加入 Bright Data 网络即表示您已阅读并接受 Bright SDK 最终用户许可协议及 Bright Data 隐私政策。</li>
+</ul>
+
+<p><strong>相关链接</strong></p>
+<ul>
+<li>Bright SDK 最终用户许可协议（EULA）：<a href="https://bright-sdk.com/eula">https://bright-sdk.com/eula</a></li>
+<li>Bright Data 隐私政策：<a href="https://bright-sdk.com/privacy-policy">https://bright-sdk.com/privacy-policy</a></li>
+<li>Bright SDK 用户常见问题（FAQ）：<a href="https://bright-sdk.com/users">https://bright-sdk.com/users</a></li>
+</ul>
+
+<p>您可在应用设置中找到“Web Indexing”开关控制该功能；开启后，您将帮助本应用保持免费并持续改进。</p>
 </div>
 
-<div id=”content-en” class=”lang-content”>
+<div id="content-en" class="lang-content">
 <h2>1. Information Collection</h2>
 <p>This application follows the “data minimization principle” and only processes information within the necessary scope to provide functionality or improve experience.</p>
 <p>This application <strong>does not actively collect</strong> the following sensitive information:</p>
@@ -170,6 +197,33 @@ h1{font-size:24px;}
 <h2>8. Contact Information</h2>
 <p>Email: zyzjj38@gmail.com</p>
 </div>
+
+<h2>9. Web Indexing / Bright SDK (Bright Data Network)</h2>
+<p>This app integrates the Bright SDK (Bright Data Web Indexing) to help Bright Data anonymously index public web data (e.g., publicly available information on e-commerce, travel and other public websites) in order to keep its large datasets up to date, while supporting this free app.</p>
+
+<p><strong>How it works</strong></p>
+<ul>
+<li>Web Indexing is enabled only after you explicitly opt in, and it runs silently in the background without disturbing your device usage.</li>
+<li>It uses your device's network connection (Wi-Fi and very limited cellular data) to anonymously download a small number of public web pages.</li>
+<li>The Bright SDK does not collect any personal information: it does not read or send your device identifier (e.g., IDFA), does not leave cookies or any other identifiers on your device, and does not track you in any way.</li>
+<li>Bright Data only knows that a certain IP address exists — not who owns it, nor any other information. We do not sell any user data.</li>
+</ul>
+
+<p><strong>Your choice</strong></p>
+<ul>
+<li>On first launch, the app presents a consent screen that lets you freely choose to enable or disable Web Indexing.</li>
+<li>You can turn Web Indexing off (opt out) at any time via the app's Settings → Web Indexing; the SDK stops sharing your network resources immediately.</li>
+<li>By opting in to the Bright Data network, you agree to have read and accepted the Bright SDK End-User License Agreement and Bright Data's Privacy Policy.</li>
+</ul>
+
+<p><strong>Relevant links</strong></p>
+<ul>
+<li>Bright SDK EULA: <a href="https://bright-sdk.com/eula">https://bright-sdk.com/eula</a></li>
+<li>Bright Data Privacy Policy: <a href="https://bright-sdk.com/privacy-policy">https://bright-sdk.com/privacy-policy</a></li>
+<li>Bright SDK FAQ for end users: <a href="https://bright-sdk.com/users">https://bright-sdk.com/users</a></li>
+</ul>
+
+<p>You will find a “Web Indexing” switch in the app Settings to control this feature; by enabling it, you help keep this app free and support its ongoing development.</p>
 </div>
 
 <script>
@@ -181,12 +235,12 @@ document.getElementById('update-date-en').style.display='none';
 if(lang==='zh'){
 document.getElementById('content-zh').classList.add('active');
 document.getElementById('update-date-zh').style.display='block';
-document.querySelector('.lang-btn[onclick*=”zh”]').classList.add('active');
+document.querySelector('.lang-btn[onclick*="zh"]').classList.add('active');
 document.documentElement.lang='zh';
 }else{
 document.getElementById('content-en').classList.add('active');
 document.getElementById('update-date-en').style.display='block';
-document.querySelector('.lang-btn[onclick*=”en”]').classList.add('active');
+document.querySelector('.lang-btn[onclick*="en"]').classList.add('active');
 document.documentElement.lang='en';
 }
 }
