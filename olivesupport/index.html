@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Android SDK 接入 | OliveSdk 开发者文档</title>
+  <style>
+    :root { --bg:#fff; --ink:#18212f; --muted:#697386; --line:#e7eaf0; --blue:#2e6deb; --blue-bg:#edf4ff; --code:#172033; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.7 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; }
+    .topbar { position:sticky; top:0; z-index:5; height:58px; display:flex; align-items:center; padding:0 28px; border-bottom:1px solid var(--line); background:#fffffff2; backdrop-filter:blur(12px); }
+    .brand { color:#111827; font-weight:720; font-size:16px; letter-spacing:-.2px; text-decoration:none; }
+    .brand b { color:var(--blue); }
+    .version { margin-left:13px; padding:2px 8px; border:1px solid var(--line); border-radius:5px; color:var(--muted); font-size:12px; }
+    .search { margin-left:auto; min-width:200px; padding:7px 10px; border:1px solid var(--line); border-radius:6px; color:#98a1b2; font-size:12px; }
+    .layout { display:grid; grid-template-columns:250px minmax(0,850px); justify-content:center; min-height:calc(100vh - 58px); }
+    aside { position:sticky; top:58px; height:calc(100vh - 58px); overflow:auto; padding:28px 20px 36px 28px; border-right:1px solid var(--line); }
+    .nav-label { margin:19px 0 6px; color:#9aa3b3; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+    .nav-label:first-child { margin-top:0; }
+    .nav a { display:block; padding:5px 9px; border-radius:6px; color:#515b6c; text-decoration:none; }
+    .nav a:hover { color:var(--blue); background:#f6f8fc; }
+    .nav a.active { color:#1557c0; background:var(--blue-bg); font-weight:600; }
+    main { padding:46px 52px 80px; }
+    .crumb { margin-bottom:20px; color:var(--muted); font-size:13px; }
+    .crumb span { margin:0 7px; color:#b4bac5; }
+    h1 { margin:0 0 12px; font-size:36px; line-height:1.22; letter-spacing:-.75px; }
+    .lead { margin:0 0 34px; color:#536075; font-size:17px; }
+    h2 { margin:52px 0 14px; padding-top:4px; font-size:24px; line-height:1.35; letter-spacing:-.3px; }
+    h3 { margin:28px 0 9px; font-size:17px; }
+    p { margin:10px 0 16px; }
+    .callout { margin:24px 0; padding:15px 17px; border:1px solid #cfe0ff; border-radius:8px; background:#f6faff; color:#324768; }
+    .callout strong { color:#1c5fc9; }
+    .step { display:flex; gap:12px; margin:20px 0; }
+    .num { flex:0 0 25px; height:25px; margin-top:2px; border-radius:50%; background:var(--blue); color:#fff; text-align:center; font-size:12px; font-weight:700; line-height:25px; }
+    code { padding:2px 4px; border-radius:4px; background:#f1f3f7; color:#a42f57; font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+    pre { overflow:auto; margin:14px 0 22px; padding:18px 20px; border-radius:8px; background:var(--code); color:#e6edf7; font:13px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; box-shadow:inset 0 1px #ffffff12; }
+    pre code { padding:0; background:transparent; color:inherit; font:inherit; }
+    .code-title { display:flex; align-items:center; justify-content:space-between; margin-bottom:-14px; padding:9px 14px; border-radius:8px 8px 0 0; background:#202b3e; color:#b5c3d9; font:12px ui-monospace,monospace; }
+    .code-title + pre { margin-top:0; border-radius:0 0 8px 8px; }
+    .divider { margin:42px 0 0; border:0; border-top:1px solid var(--line); }
+    .next { display:flex; justify-content:flex-end; margin-top:28px; }
+    .next a { padding:10px 14px; border:1px solid var(--line); border-radius:8px; color:var(--blue); text-decoration:none; }
+    .next a:hover { border-color:#b9d0fa; background:var(--blue-bg); }
+    @media (max-width:1050px) { .layout { grid-template-columns:220px minmax(0,760px); } }
+    @media (max-width:720px) {
+      .topbar { padding:0 16px; }
+      .search { display:none; }
+      .layout { display:block; }
+      aside { position:static; height:auto; padding:14px 16px; border-right:0; border-bottom:1px solid var(--line); }
+      .nav-label { display:none; }
+      .nav { display:flex; overflow:auto; gap:5px; }
+      .nav a { white-space:nowrap; }
+      main { padding:32px 20px 56px; }
+      h1 { font-size:30px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top"><b>OliveSdk</b> 开发者文档</a>
+    <span class="version">Android SDK</span>
+    <div class="search">⌕　搜索文档</div>
+  </header>
+
+  <div class="layout" id="top">
+    <aside>
+      <nav class="nav">
+        <div class="nav-label">接入步骤</div>
+        <a class="active" href="#appid">1. 申请 appId</a>
+        <a href="#aar">2. 集成 AAR</a>
+        <a href="#init">3. SDK 初始化</a>
+        <a href="#manifest">4. 清单文件</a>
+        <a href="#verify">5. 接入完成验证</a>
+      </nav>
+    </aside>
+
+    <main>
+      <div class="crumb">集成指南 <span>›</span> Android SDK</div>
+      <h1>Android SDK 接入</h1>
+      <p class="lead">本文说明如何将 OliveSdk 集成到 Android 应用。</p>
+      <div class="callout"><strong>系统要求</strong><br>SDK 支持 Android 最低版本为 <code>API 24</code>。</div>
+
+      <h2 id="appid">1. 申请 appId</h2>
+      <p>appId 主要用于远程配置的下发。提供应用的包名给对接商务，之后包名作为 appId 使用。</p>
+
+      <h2 id="aar">2. 集成 AAR 到项目中</h2>
+      <div class="step"><div class="num">1</div><p>将 <code>OliveSdk-x.x.x.aar</code> 复制到项目的 <code>app/libs</code> 目录。</p></div>
+      <div class="step"><div class="num">2</div><p>项目的 <code>build.gradle</code> 做如下配置。</p></div>
+      <div class="code-title"><span>build.gradle</span><span>Gradle</span></div>
+      <pre><code>android {
+    defaultConfig {
+        ndk {
+            // 根据需要自行选择添加对应 CPU 类型的 .so 库。
+            abiFilters "armeabi-v7a", "arm64-v8a"
+        }
+    }
+}
+
+dependencies {
+    implementation fileTree(dir: 'libs', include: ['*.aar','*.jar'])
+    implementation libs.constraintlayout
+    implementation 'androidx.webkit:webkit:1.12.0'
+    implementation 'com.google.android.gms:play-services-ads-identifier:18.0.1'
+}</code></pre>
+
+      <h2 id="init">3. SDK 初始化</h2>
+      <p>在自定义的 <code>Application</code> 的 <code>onCreate()</code> 中初始化代码。</p>
+      <div class="code-title"><span>MyApplication.java</span><span>Java</span></div>
+      <pre><code>import a.OliveSdk;
+
+@Override
+public void onCreate() {
+    super.onCreate();
+    OliveSdk.getInstance().init(this, "申请的appId(包名)");
+}</code></pre>
+
+      <h2 id="manifest">4. 清单文件</h2>
+      <p>在 <code>AndroidManifest.xml</code> 中添加以下权限：</p>
+      <div class="code-title"><span>AndroidManifest.xml</span><span>XML</span></div>
+      <pre><code>&lt;uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" /&gt;
+&lt;uses-permission android:name="android.permission.INTERNET" /&gt;</code></pre>
+
+      <h2 id="verify">5. 接入完成验证</h2>
+      <p>集成完成后过滤 Log，<code>OliveSdk</code> 有 <code>Started</code> 输出表示接入成功。</p>
+
+      <hr class="divider">
+      <div class="next"><a href="#top">返回文档顶部 ↑</a></div>
+    </main>
+  </div>
+</body>
+</html>
